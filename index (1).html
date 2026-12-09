@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>የሰላም ድልድይ | Peace Bridge</title>
+<style>
+:root{--green:#14532d;--green2:#166534;--gold:#d6a84f;--bg:#f4f7f4;--ink:#17231b;--muted:#647267;--line:#dce5dc;--white:#fff;--red:#9f2525}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Ethiopic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#123d27,#1d6b43);color:white;padding:24px 16px 20px;text-align:center}
+header .symbol{font-size:36px}h1{margin:4px 0;font-size:26px}header p{margin:4px 0;color:#e0eee3}
+.wrap{max-width:920px;margin:18px auto;padding:0 13px 40px}.toolbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:var(--green2);color:white}
+button.secondary{background:#e7eee8;color:var(--green)}button.danger{background:#fff0f0;color:var(--red)}
+nav{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}
+nav button{white-space:nowrap;background:#e2ebe3;color:#244b32}nav button.active{background:var(--green);color:white}
+.panel,.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:13px;box-shadow:0 2px 8px #163d2410}
+h2{font-size:19px;margin:0 0 12px;color:var(--green)}h3{font-size:16px;margin:0 0 8px}
+label{display:block;font-weight:700;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #cbd8cc;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:105px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.note{background:#f0f6ef;border-left:4px solid var(--gold);padding:11px;border-radius:8px;color:#405144;font-size:14px}
+.warn{background:#fff5e9;border-left:4px solid #d28a22;padding:11px;border-radius:8px;color:#694516;font-size:14px}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#e8f1e9;color:#225333;padding:3px 8px;border-radius:30px;font-size:12px;margin:2px}
+.result{border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0;background:#fbfdfb}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding-left:10px;padding-right:10px}header{padding-top:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="symbol">⚖️ 🤝</div>
+ <h1 id="brand">የሰላም ድልድይ</h1>
+ <p id="tagline">AI እና ሽማግሌዎች በጋራ ለፍትሕና ለእርቅ</p>
+</header>
+<main class="wrap">
+ <div class="toolbar"><button class="secondary" id="langBtn" onclick="toggleLang()">English</button></div>
+ <div class="note" id="principle">መርህ፦ አፑ እውነትን በራሱ አይወስንም። የሁለቱን ቃል ያወዳድራል፣ የሚያስፈልጉ ማስረጃዎችን ያመለክታል፤ የመጨረሻ ውሳኔ ግን በሽማግሌዎችና በተሳታፊዎች ፈቃድ ይደረጋል።</div>
+ <nav>
+  <button class="active" onclick="showTab('new',this)" data-am="አዲስ ጉዳይ" data-en="New case">አዲስ ጉዳይ</button>
+  <button onclick="showTab('statements',this)" data-am="የወገኖች ቃል" data-en="Statements">የወገኖች ቃል</button>
+  <button onclick="showTab('evidence',this)" data-am="ማስረጃ" data-en="Evidence">ማስረጃ</button>
+  <button onclick="showTab('review',this)" data-am="የጋራ ትንተና" data-en="Joint review">የጋራ ትንተና</button>
+  <button onclick="showTab('agreement',this)" data-am="የእርቅ ሰነድ" data-en="Agreement">የእርቅ ሰነድ</button>
+ </nav>
+ <section id="new" class="panel">
+  <h2 data-am="1. አዲስ ጉዳይ መመዝገብ" data-en="1. Register a new case">1. አዲስ ጉዳይ መመዝገብ</h2>
+  <div class="warn" data-am="የግል መረጃን በጥንቃቄ ያስገቡ። ይህ የመጀመሪያ ሙከራ ስሪት ነው፤ መረጃው በዚህ መሣሪያ ላይ ብቻ ይቀመጣል፣ ግን ገና በምስጠራ አልተጠበቀም።" data-en="Enter personal information carefully. This prototype stores records on this device only, but they are not yet encrypted.">የግል መረጃን በጥንቃቄ ያስገቡ። ይህ የመጀመሪያ ሙከራ ስሪት ነው፤ መረጃው በዚህ መሣሪያ ላይ ብቻ ይቀመጣል፣ ግን ገና በምስጠራ አልተጠበቀም።</div>
+  <label data-am="የጉዳዩ ርዕስ" data-en="Case title">የጉዳዩ ርዕስ</label><input id="caseTitle" placeholder="ለምሳሌ፦ የድንበር አለመግባባት">
+  <div class="grid"><div><label data-am="ወገን 1 (ስም/መለያ)" data-en="Party 1 (name/label)">ወገን 1 (ስም/መለያ)</label><input id="party1" placeholder="ወገን 1"></div><div><label data-am="ወገን 2 (ስም/መለያ)" data-en="Party 2 (name/label)">ወገን 2 (ስም/መለያ)</label><input id="party2" placeholder="ወገን 2"></div></div>
+  <label data-am="የጉዳዩ አጭር መግለጫ" data-en="Brief description">የጉዳዩ አጭር መግለጫ</label><textarea id="summary" placeholder="ምን እንደተፈጠረ በአጭሩ..."></textarea>
+  <div class="actions"><button onclick="saveCase()" data-am="ጉዳዩን አስቀምጥ" data-en="Save case">ጉዳዩን አስቀምጥ</button><button class="secondary" onclick="clearAll()" data-am="አዲስ ጀምር" data-en="Start over">አዲስ ጀምር</button></div>
+  <p id="saveMsg" class="muted" aria-live="polite"></p>
+ </section>
+ <section id="statements" class="panel hidden">
+  <h2 data-am="2. የእያንዳንዱ ወገን ቃል" data-en="2. Each party's statement">2. የእያንዳንዱ ወገን ቃል</h2>
+  <p class="muted" data-am="ወገኖቹ በተለያየ ጊዜና በነፃነት ቃላቸውን ያቅርቡ። ቃሉን እንደተናገሩት ይመዝግቡ።" data-en="Let each party speak separately and freely. Record their words as stated.">ወገኖቹ በተለያየ ጊዜና በነፃነት ቃላቸውን ያቅርቡ። ቃሉን እንደተናገሩት ይመዝግቡ።</p>
+  <label data-am="የሚናገረው ወገን" data-en="Speaking party">የሚናገረው ወገን</label><select id="speaker"><option value="1">ወገን 1</option><option value="2">ወገን 2</option></select>
+  <label data-am="የወገኑ ቃል" data-en="Statement">የወገኑ ቃል</label><textarea id="statement" placeholder="ምን ተፈጠረ? መቼ? የት? ማን ነበር?"></textarea>
+  <label data-am="ወገኑ የሚያቀርበው የማስረጃ ማመልከቻ" data-en="Evidence mentioned">ወገኑ የሚያቀርበው የማስረጃ ማመልከቻ</label><input id="mentioned" placeholder="ምስክር፣ ሰነድ፣ ቀን...">
+  <button onclick="saveStatement()" data-am="ቃሉን መዝግብ" data-en="Save statement">ቃሉን መዝግብ</button>
+  <div id="statementList"></div>
+ </section>
+ <section id="evidence" class="panel hidden">
+  <h2 data-am="3. ማስረጃዎችን መመዝገብ" data-en="3. Record evidence">3. ማስረጃዎችን መመዝገብ</h2>
+  <label data-am="የማስረጃ አይነት" data-en="Evidence type">የማስረጃ አይነት</label><select id="evType"><option>ምስክር / Witness</option><option>ሰነድ / Document</option><option>ፎቶ / Photo</option><option>ሌላ / Other</option></select>
+  <label data-am="መግለጫ" data-en="Description">መግለጫ</label><textarea id="evDesc" placeholder="ማስረጃው ምንድነው? ማን አቀረበው?"></textarea>
+  <label data-am="የማረጋገጫ ሁኔታ" data-en="Verification status">የማረጋገጫ ሁኔታ</label><select id="evStatus"><option value="unverified">ገና አልተረጋገጠም / Unverified</option><option value="checked">ተመርምሯል / Reviewed</option><option value="disputed">ተከራክረውበታል / Disputed</option></select>
+  <button onclick="saveEvidence()" data-am="ማስረጃውን መዝግብ" data-en="Save evidence">ማስረጃውን መዝግብ</button><div id="evidenceList"></div>
+ </section>
+ <section id="review" class="panel hidden">
+  <h2 data-am="4. AI እና ሽማግሌዎች የጋራ ትንተና" data-en="4. AI and elders' joint review">4. AI እና ሽማግሌዎች የጋራ ትንተና</h2>
+  <div class="warn" data-am="ይህ የመጀመሪያ ስሪት በቃላት መመሳሰል ላይ የተመሠረተ ቀላል ማጣሪያ ብቻ ያደርጋል፤ እውነትን ወይም ውሸትን አይለይም። ምንም ውጤት የሰውን ታማኝነት አይመዝንም።" data-en="This first prototype only performs a simple text comparison; it cannot detect truth or lies. No result rates a person's honesty.">ይህ የመጀመሪያ ስሪት በቃላት መመሳሰል ላይ የተመሠረተ ቀላል ማጣሪያ ብቻ ያደርጋል፤ እውነትን ወይም ውሸትን አይለይም። ምንም ውጤት የሰውን ታማኝነት አይመዝንም።</div>
+  <button onclick="analyze()" data-am="ቃላቱን አወዳድር" data-en="Compare statements">ቃላቱን አወዳድር</button><div id="analysisResult"></div>
+  <label data-am="የሽማግሌዎች ማስታወሻ / የተጨማሪ ማረጋገጫ ጥያቄ" data-en="Elders' notes / questions for verification">የሽማግሌዎች ማስታወሻ / የተጨማሪ ማረጋገጫ ጥያቄ</label><textarea id="elderNotes" placeholder="ሁለቱም ወገኖች ምን ላይ ይስማማሉ? ምን ማስረጃ ይፈልጋል?"></textarea>
+  <button class="secondary" onclick="saveNotes()" data-am="ማስታወሻውን አስቀምጥ" data-en="Save notes">ማስታወሻውን አስቀምጥ</button>
+ </section>
+ <section id="agreement" class="panel hidden">
+  <h2 data-am="5. የፈቃደኝነት የእርቅ ስምምነት" data-en="5. Voluntary reconciliation agreement">5. የፈቃደኝነት የእርቅ ስምምነት</h2>
+  <p class="muted" data-am="ይህ ቅጽ ለመወያያ ነው። ሁለቱም ወገኖች ያለ ግፊት ካልተስማሙ አይፈርሙ።" data-en="This form is for discussion. Neither party should sign under pressure.">ይህ ቅጽ ለመወያያ ነው። ሁለቱም ወገኖች ያለ ግፊት ካልተስማሙ አይፈርሙ።</p>
+  <label data-am="የተስማሙበት መፍትሄ" data-en="Agreed resolution">የተስማሙበት መፍትሄ</label><textarea id="resolution"></textarea>
+  <label data-am="የወገን 1 ፈቃድ" data-en="Party 1 consent">የወገን 1 ፈቃድ</label><select id="consent1"><option value="pending">ገና አልተገለጸም</option><option value="yes">በፈቃድ ተስማምቷል</option><option value="no">አልተስማማም</option></select>
+  <label data-am="የወገን 2 ፈቃድ" data-en="Party 2 consent">የወገን 2 ፈቃድ</label><select id="consent2"><option value="pending">ገና አልተገለጸም</option><option value="yes">በፈቃድ ተስማምቷል</option><option value="no">አልተስማማም</option></select>
+  <button onclick="saveAgreement()" data-am="ስምምነቱን አስቀምጥ" data-en="Save agreement">ስምምነቱን አስቀምጥ</button><button class="secondary" onclick="window.print()" data-am="አትም / PDF" data-en="Print / PDF">አትም / PDF</button><p id="agreementMsg" class="muted"></p>
+ </section>
+ <footer>Peace Bridge • Prototype 0.1 • የሰው ክብር፣ ፈቃድ፣ ፍትሕና ሰላም</footer>
+</main>
+<script>
+const KEY='peace_bridge_v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"case":{},"statements":[],"evidence":[],"notes":"","agreement":{}}');let lang='am';
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+function saveCase(){data.case={title:v('caseTitle'),party1:v('party1'),party2:v('party2'),summary:v('summary')};persist();document.getElementById('saveMsg').textContent=lang==='am'?'ጉዳዩ በዚህ መሣሪያ ላይ ተቀምጧል።':'Case saved on this device.';render();}
+function saveStatement(){let text=v('statement');if(!text.trim())return alert(lang==='am'?'እባክዎ ቃሉን ያስገቡ።':'Please enter a statement.');data.statements.push({party:v('speaker'),text,mentioned:v('mentioned'),date:new Date().toLocaleString()});persist();document.getElementById('statement').value='';document.getElementById('mentioned').value='';render();}
+function saveEvidence(){if(!v('evDesc').trim())return alert('መግለጫ ያስገቡ / Enter a description');data.evidence.push({type:v('evType'),desc:v('evDesc'),status:v('evStatus')});persist();document.getElementById('evDesc').value='';render();}
+function saveNotes(){data.notes=v('elderNotes');persist();alert('ተቀምጧል / Saved');}
+function saveAgreement(){data.agreement={resolution:v('resolution'),c1:v('consent1'),c2:v('consent2')};persist();document.getElementById('agreementMsg').textContent=(data.agreement.c1==='yes'&&data.agreement.c2==='yes')?'ሁለቱም ፈቃዳቸውን ገልጸዋል። የሽማግሌዎች ማረጋገጫ ያስፈልጋል።':'ስምምነቱ ገና የተጠናቀቀ አይደለም።';}
+function analyze(){let a=data.statements.filter(s=>s.party==='1'),b=data.statements.filter(s=>s.party==='2'),out=document.getElementById('analysisResult');if(!a.length||!b.length){out.innerHTML='<p class="warn">ለትንተና የሁለቱም ወገን ቃል ያስፈልጋል።</p>';return;}
+let words=s=>new Set(s.toLowerCase().replace(/[.,!?።፣፤:;()]/g,' ').split(/\s+/).filter(w=>w.length>2));
+let wa=words(a.map(x=>x.text).join(' ')),wb=words(b.map(x=>x.text).join(' '));let common=[...wa].filter(w=>wb.has(w));let onlyA=[...wa].filter(w=>!wb.has(w)).slice(0,20),onlyB=[...wb].filter(w=>!wa.has(w)).slice(0,20);
+out.innerHTML=`<div class="result"><h3>ሁለቱም ቃል ውስጥ የተደጋገሙ ቃላት / Shared words</h3>${common.length?common.map(w=>`<span class="tag">${esc(w)}</span>`).join(' '):'የጋራ ቃላት አልተገኙም'}</div><div class="result"><h3>በወገን 1 ቃል ብቻ የታዩ / Party 1 only (first 20)</h3>${onlyA.map(w=>`<span class="tag">${esc(w)}</span>`).join(' ')||'—'}</div><div class="result"><h3>በወገን 2 ቃል ብቻ የታዩ / Party 2 only (first 20)</h3>${onlyB.map(w=>`<span class="tag">${esc(w)}</span>`).join(' ')||'—'}</div><p class="warn">ይህ የቃላት ዝርዝር ብቻ ነው፤ የጋራ ቃል መኖሩ አንድ ታሪክ እውነት መሆኑን አያረጋግጥም። የተለያዩ ቃላትም ውሸት መሆናቸውን አያሳዩም። ሽማግሌዎች በማስረጃና በተጨማሪ ጥያቄ ያረጋግጡ።</p>`;}
+function render(){document.getElementById('statementList').innerHTML=data.statements.map(s=>`<div class="result"><b>${s.party==='1'?esc(data.case.party1||'ወገን 1'):esc(data.case.party2||'ወገን 2')}</b> <span class="muted">${esc(s.date)}</span><p>${esc(s.text)}</p><small>${esc(s.mentioned||'')}</small></div>`).join('');document.getElementById('evidenceList').innerHTML=data.evidence.map(e=>`<div class="result"><b>${esc(e.type)}</b> • ${esc(e.status)}<p>${esc(e.desc)}</p></div>`).join('');document.getElementById('elderNotes').value=data.notes||'';if(data.case.title){document.getElementById('caseTitle').value=data.case.title;document.getElementById('party1').value=data.case.party1;document.getElementById('party2').value=data.case.party2;document.getElementById('summary').value=data.case.summary;}}
+function v(id){return document.getElementById(id).value}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clearAll(){if(confirm('የተቀመጠውን ሁሉ ማጥፋት ይፈልጋሉ? / Delete all saved data?')){localStorage.removeItem(KEY);location.reload();}}
+function toggleLang(){lang=lang==='am'?'en':'am';document.getElementById('langBtn').textContent=lang==='am'?'English':'አማርኛ';document.documentElement.lang=lang;document.querySelectorAll('[data-am]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('brand').textContent=lang==='am'?'የሰላም ድልድይ':'Peace Bridge';document.getElementById('tagline').textContent=lang==='am'?'AI እና ሽማግሌዎች በጋራ ለፍትሕና ለእርቅ':'AI and elders working together for fairness and reconciliation';}
+render();
+</script>
+</body></html>
