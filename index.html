@@ -86,10 +86,75 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
  <footer>Peace Bridge • Prototype 0.1 • የሰው ክብር፣ ፈቃድ፣ ፍትሕና ሰላም</footer>
 </main>
 <script>
-const KEY='peace_bridge_v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"case":{},"statements":[],"evidence":[],"notes":"","agreement":{}}');let lang='am';
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
-function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
-function saveCase(){data.case={title:v('caseTitle'),party1:v('party1'),party2:v('party2'),summary:v('summary')};persist();document.getElementById('saveMsg').textContent=lang==='am'?'ጉዳዩ በዚህ መሣሪያ ላይ ተቀምጧል።':'Case saved on this device.';render();}
+const KEY = 'peace_bridge_v1';
+
+let data = {
+  case: {},
+  statements: [],
+  evidence: [],
+  notes: "",
+  agreement: {}
+};
+
+let lang = 'am';
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      data = {
+        case: parsed.case || {},
+        statements: parsed.statements || [],
+        evidence: parsed.evidence || [],
+        notes: parsed.notes || "",
+        agreement: parsed.agreement || {}
+      };
+    }
+  } catch (error) {
+    alert("የተቀመጠውን መረጃ ማንበብ አልተቻለም።");
+  }
+}
+
+function persist() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    alert("መረጃውን ማስቀመጥ አልተቻለም። የBrowser Storage ችግር ሊሆን ይችላል።");
+    return false;
+  }
+}
+
+loadData();
+
+function saveCase() {
+  const title = v('caseTitle').trim();
+  const party1 = v('party1').trim();
+  const party2 = v('party2').trim();
+  const summary = v('summary').trim();
+
+  if (!title || !party1 || !party2 || !summary) {
+    document.getElementById('saveMsg').textContent =
+      "እባክዎ ሁሉንም ቦታ ይሙሉ።";
+    return;
+  }
+
+  data.case = {
+    title,
+    party1,
+    party2,
+    summary,
+    savedAt: new Date().toISOString()
+  };
+
+  if (persist()) {
+    document.getElementById('saveMsg').textContent =
+      "ጉዳዩ በተሳካ ሁኔታ ተቀምጧል።";
+
+    render();
+  }
+}
 function saveStatement(){let text=v('statement');if(!text.trim())return alert(lang==='am'?'እባክዎ ቃሉን ያስገቡ።':'Please enter a statement.');data.statements.push({party:v('speaker'),text,mentioned:v('mentioned'),date:new Date().toLocaleString()});persist();document.getElementById('statement').value='';document.getElementById('mentioned').value='';render();}
 function saveEvidence(){if(!v('evDesc').trim())return alert('መግለጫ ያስገቡ / Enter a description');data.evidence.push({type:v('evType'),desc:v('evDesc'),status:v('evStatus')});persist();document.getElementById('evDesc').value='';render();}
 function saveNotes(){data.notes=v('elderNotes');persist();alert('ተቀምጧል / Saved');}
