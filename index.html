@@ -57,6 +57,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
   <p class="muted" data-am="ወገኖቹ በተለያየ ጊዜና በነፃነት ቃላቸውን ያቅርቡ። ቃሉን እንደተናገሩት ይመዝግቡ።" data-en="Let each party speak separately and freely. Record their words as stated.">ወገኖቹ በተለያየ ጊዜና በነፃነት ቃላቸውን ያቅርቡ። ቃሉን እንደተናገሩት ይመዝግቡ።</p>
   <label data-am="የሚናገረው ወገን" data-en="Speaking party">የሚናገረው ወገን</label><select id="speaker"><option value="1">ወገን 1</option><option value="2">ወገን 2</option></select>
   <label data-am="የወገኑ ቃል" data-en="Statement">የወገኑ ቃል</label><textarea id="statement" placeholder="ምን ተፈጠረ? መቼ? የት? ማን ነበር?"></textarea>
+ <div class="voice-controls">
+  <button type="button" onclick="speakText(document.getElementById('statement').value)">
+    🔊 ቃሌን አዳምጥ
+  </button>
+
+  <button type="button" onclick="stopSpeaking()">
+    ⏹️ ድምጽ አቁም
+  </button>
+</div> 
   <label data-am="ወገኑ የሚያቀርበው የማስረጃ ማመልከቻ" data-en="Evidence mentioned">ወገኑ የሚያቀርበው የማስረጃ ማመልከቻ</label><input id="mentioned" placeholder="ምስክር፣ ሰነድ፣ ቀን...">
   <button onclick="saveStatement()" data-am="ቃሉን መዝግብ" data-en="Save statement">ቃሉን መዝግብ</button>
   <div id="statementList"></div>
