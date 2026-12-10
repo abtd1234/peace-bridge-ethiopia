@@ -189,3 +189,23 @@ function showTab(id, button) {
  render();
 </script>
 </body></html>
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('ይህ ስልክ የድምጽ ማንበብን አይደግፍም።');
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const message = new SpeechSynthesisUtterance(text);
+  message.lang = lang === 'am' ? 'am-ET' : 'en-US';
+  message.rate = 0.85;
+
+  speechSynthesis.speak(message);
+}
+
+function stopSpeaking() {
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+  }
+}
