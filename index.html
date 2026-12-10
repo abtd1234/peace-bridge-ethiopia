@@ -168,6 +168,24 @@ function v(id){return document.getElementById(id).value}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function clearAll(){if(confirm('የተቀመጠውን ሁሉ ማጥፋት ይፈልጋሉ? / Delete all saved data?')){localStorage.removeItem(KEY);location.reload();}}
 function toggleLang(){lang=lang==='am'?'en':'am';document.getElementById('langBtn').textContent=lang==='am'?'English':'አማርኛ';document.documentElement.lang=lang;document.querySelectorAll('[data-am]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('brand').textContent=lang==='am'?'የሰላም ድልድይ':'Peace Bridge';document.getElementById('tagline').textContent=lang==='am'?'AI እና ሽማግሌዎች በጋራ ለፍትሕና ለእርቅ':'AI and elders working together for fairness and reconciliation';}
-render();
+function showTab(id, button) {
+  document.querySelectorAll('main section.panel').forEach(section => {
+    section.classList.add('hidden');
+  });
+
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  target.classList.remove('hidden');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) {
+    button.classList.add('active');
+  }
+}
+ render();
 </script>
 </body></html>
